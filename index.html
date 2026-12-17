@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101827">
+<title>STEAL AN EGG ULTIMATE</title>
+<style>
+:root{--bg:#101827;--panel:#172438;--panel2:#20334c;--gold:#ffd166;--cyan:#59d6e8;--text:#f4f7fb;--muted:#a8b6c9;--green:#54d69a;--red:#ff647c}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,Tahoma,Arial}
+button,input,select{font:inherit}button{border:1px solid #ffffff28;background:linear-gradient(180deg,#345777,#1a3049);color:white;border-radius:14px;padding:10px 13px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #091321,0 0 18px #59d6e811;touch-action:manipulation;transition:filter .15s,transform .15s;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #0a1422}button.gold{background:linear-gradient(180deg,#f7c95d,#b87b20);color:#241708}button.red{background:linear-gradient(180deg,#e85f75,#9c2f4c)}button.green{background:linear-gradient(180deg,#43bd8b,#217958)}
+#game{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%,#315d69,#101827 76%);display:flex;flex-direction:column}
+#top{z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#0c1522dd;border-bottom:1px solid #ffffff18;min-height:58px}
+.brand{font-weight:1000;letter-spacing:1px;color:var(--gold);font-size:clamp(14px,2.5vw,21px);text-shadow:0 0 18px #ffd16655}.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#22354b;border:1px solid #ffffff18;padding:6px 10px;border-radius:99px;font-weight:800;font-size:13px}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+#toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#101827eF;border:1px solid var(--gold);border-radius:14px;padding:10px 18px;font-weight:900;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s;z-index:4}
+#banner{position:absolute;top:25%;left:50%;transform:translate(-50%,-50%) scale(.92);padding:16px 24px;border-radius:18px;background:#101827ed;border:2px solid var(--gold);font-size:clamp(18px,4vw,32px);font-weight:1000;text-align:center;max-width:92%;opacity:0;transition:.25s;z-index:5;pointer-events:none;box-shadow:0 12px 45px #0009}
+#banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#bottom{z-index:3;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:9px;background:#0c1522ee;border-top:1px solid #ffffff18}
+#bottom button{min-width:110px;font-size:13px}
+#joystick{position:absolute;bottom:18px;left:18px;width:116px;height:116px;border-radius:50%;background:#b7d5ef22;border:2px solid #d6e9ff55;z-index:2;touch-action:none;display:none}
+#stick{position:absolute;width:48px;height:48px;left:32px;top:32px;border-radius:50%;background:#dcefff99;border:2px solid white;pointer-events:none}
+#interact{position:absolute;bottom:24px;right:20px;z-index:2;display:none;width:74px;height:74px;border-radius:50%;font-size:13px}
+.panel{position:absolute;inset:0;background:#07101bd9;z-index:10;display:none;align-items:center;justify-content:center;padding:14px}
+.panel.open{display:flex}.box{width:min(760px,100%);max-height:92%;overflow:auto;background:linear-gradient(145deg,#20344d,#111d2e);border:1px solid #ffffff24;border-radius:20px;padding:18px;box-shadow:0 25px 90px #000b}
+.box h2{margin:0 0 12px;color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.tile{background:#0e1a2a;border:1px solid #ffffff18;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.tile small{color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0}.row>*{flex:1;min-width:110px}input,select{background:#0c1726;color:white;border:1px solid #ffffff30;border-radius:10px;padding:10px;min-width:0;width:100%}.close{float:left}.hint{font-size:12px;color:var(--muted);line-height:1.6}
+#start{position:absolute;inset:0;z-index:20;background:radial-gradient(circle at 50% 25%,#416c80dd,#0a1322 76%);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.startbox{width:min(540px,100%);text-align:center;background:linear-gradient(150deg,#1c354bdd,#101b2beF);border:1px solid #ffffff35;border-radius:28px;padding:clamp(20px,5vw,34px);box-shadow:0 25px 90px #000b,0 0 55px #59d6e822;backdrop-filter:blur(12px);animation:enter .65s cubic-bezier(.2,.8,.2,1) both}
+.startbox h1{font-size:clamp(30px,8vw,54px);line-height:1.05;color:var(--gold);margin:0 0 12px;text-shadow:0 5px 0 #8c5c1c,0 0 30px #ffd16666;letter-spacing:1px}.startbox p{color:#c0cede}.startbox input{margin:7px 0;text-align:center}
+#leader{position:absolute;top:12px;right:12px;background:#101827d9;border:1px solid #ffffff25;border-radius:14px;padding:9px 11px;font-size:12px;z-index:2;min-width:130px;pointer-events:none;box-shadow:0 8px 24px #0005;backdrop-filter:blur(8px)}
+#weatherTag{position:absolute;top:12px;left:12px;background:#101827d9;border:1px solid #ffffff20;border-radius:12px;padding:7px 10px;font-size:12px;z-index:2;box-shadow:0 8px 24px #0004}
+@media(min-width:800px){#joystick{display:none!important}#interact{display:none!important}}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 8px #ffd16644)}50%{filter:drop-shadow(0 0 20px #ffd166aa)}}
+#play{font-size:18px;min-height:54px;letter-spacing:.3px;box-shadow:0 6px 0 #805516,0 0 28px #ffd16655;animation:glow 2.4s ease-in-out infinite}
+#play:active{transform:translateY(4px);box-shadow:0 2px 0 #805516}
+.startbox input{min-height:48px;border-radius:14px;background:#091523;border-color:#ffffff35}
+#bottom{padding-bottom:max(9px,env(safe-area-inset-bottom));background:#091321f2;backdrop-filter:blur(10px)}
+@media(max-width:700px){#bottom button{min-width:0;flex:1;padding:10px 5px;font-size:12px}.pill{font-size:11px;padding:5px 8px}#top{padding:6px 8px}.brand{font-size:13px}.startbox{padding:22px 18px}}
+</style>
+</head>
+<body>
+<div id="game">
+ <header id="top">
+  <div class="brand">🥚 STEAL AN EGG <span style="color:#fff;font-size:10px">ULTIMATE</span></div>
+  <div class="stats"><span class="pill" id="coins">💰 100</span><span class="pill" id="income">📈 0/s</span><span class="pill" id="myeggs">🥚 0/10</span></div>
+ </header>
+ <main id="stage">
+  <canvas id="world"></canvas>
+  <div id="toast"></div><div id="banner"></div>
+  <div id="leader"></div><div id="weatherTag">☀️ طقس صافٍ</div>
+  <div id="joystick"><div id="stick"></div></div>
+  <button id="interact" class="gold">تفاعل</button>
+  <section id="start">
+   <div class="startbox">
+    <h1>STEAL AN EGG</h1>
+    <p>ابنِ قاعدتك، اجمع البيض، احمِ ممتلكاتك واسرق بيض المنافسين!</p>
+    <input id="playerName" maxlength="16" placeholder="اكتب اسم اللاعب" value="Yaser">
+    <button type="button" class="gold" style="width:100%;margin-top:10px" id="play">▶ ابدأ اللعب</button>
+    <p class="hint">نسخة متصفح فردية مع منافسين آليين. التقدم يُحفظ تلقائياً على جهازك.</p>
+    <p class="hint">Created by Yaser Al-Faouri ❤️</p>
+   </div>
+  </section>
+  <section class="panel" id="shop"><div class="box"><button class="close" data-close="shop">إغلاق ✕</button><h2>🥚 متجر البيض</h2><p class="hint">كل بيضة تكلف 50 عملة. كلما ارتفعت الندرة زاد دخلها.</p><div class="grid" id="shopItems"></div></div></section>
+  <section class="panel" id="admin"><div class="box"><button class="close" data-close="admin">إغلاق ✕</button><h2>👑 لوحة الأدمن</h2>
+   <div class="row"><button class="green" id="autoToggle">الأحداث التلقائية: تشغيل</button><button id="stopEvent" class="red">إيقاف الحدث</button></div>
+   <div class="row"><select id="eventSelect"></select><button class="gold" id="runEvent">تشغيل الحدث المحدد</button></div>
+   <h3>🌦️ التحكم بالطقس</h3><div class="grid" id="weatherButtons"></div>
+   <h3>📢 إعلان مخصص</h3><div class="row"><input id="customMessage" placeholder="اكتب الإعلان الذي سيظهر للجميع"></div>
+   <div class="row"><select id="announceDuration"><option value="6">6 ثوانٍ</option><option value="10">10 ثوانٍ</option><option value="15">15 ثانية</option><option value="30">30 ثانية</option></select><button id="sendAnnouncement">إرسال الإعلان</button></div>
+   <h3>⚙️ أدوات الأدمن</h3><div class="grid">
+    <button id="giftAll">🎁 +200 للجميع</button><button id="doubleMoney">💰 مضاعفة الدخل</button><button id="luckBoost">🍀 حظ خارق</button><button id="openBases">🔓 فتح كل القواعد</button><button id="shieldBases">🛡️ حماية القواعد</button><button id="resetWeather">☀️ إعادة الطقس</button>
+   </div><p class="hint">هذه لوحة إدارة محلية داخل نسختك. لا تتحكم بأجهزة لاعبين آخرين لعدم وجود خادم Multiplayer.</p>
+  </div></section>
+  <section class="panel" id="inventory"><div class="box"><button class="close" data-close="inventory">إغلاق ✕</button><h2>🎒 بيضي وقاعدتي</h2><div id="inventoryItems" class="grid"></div></div></section>
+  <section class="panel" id="help"><div class="box"><button class="close" data-close="help">إغلاق ✕</button><h2>📘 طريقة اللعب</h2><ul><li>تحرك باستخدام WASD أو الأسهم، وعلى الهاتف استخدم عصا الحركة.</li><li>اقترب من بيضة واضغط «سرقة / تفاعل» لالتقاطها.</li><li>أعد البيضة إلى قاعدتك لتحصل عليها وتبدأ بإنتاج العملات.</li><li>اشترِ البيض من المتجر، ولا تنسَ حماية قاعدتك.</li><li>يمكنك سرقة بيض المنافسين عندما تكون حمايتهم منتهية.</li><li>لوحة الأدمن تتيح التحكم بالطقس والأحداث والإعلانات.</li></ul><p class="hint">التحكم: WASD / الأسهم للحركة، E للتفاعل، B للمتجر، I للمخزون، P للأدمن.</p></div></section>
+ </section>
+ <footer id="bottom">
+  <button class="gold" id="buyEgg">🥚 شراء 50</button><button id="steal">🖐️ سرقة / استرجاع</button><button id="lockBase">🔒 قفل القاعدة</button><button id="openShop">🛒 المتجر</button><button id="openInventory">🎒 البيض</button><button id="openAdmin">👑 أدمن</button><button id="openHelp">❔ مساعدة</button>
+ </footer>
+</div>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id), canvas=$("world"),ctx=canvas.getContext("2d");
+// صور اختيارية: ضع الملفات بجانب index.html وبالأسماء نفسها.
+const art={};
+["background.png","player.png","bot.png","base.png","egg_common.png","egg_rare.png","egg_legendary.png","egg_divine.png"].forEach(file=>{const im=new Image();im.src=file;im.onload=()=>{art[file]=im};});
+const tiers=[
+ {name:"Common",ar:"عادي",income:1,weight:70,color:"#e8edf2",price:50,emoji:"🥚"},
+ {name:"Rare",ar:"نادر",income:4,weight:22,color:"#4ba3ff",price:50,emoji:"💠"},
+ {name:"Legendary",ar:"أسطوري",income:12,weight:7,color:"#ff9e42",price:50,emoji:"🌟"},
+ {name:"Divine",ar:"إلهي",income:40,weight:1,color:"#ffd84d",price:50,emoji:"👑"}
+];
+const eventList=[
+ ["rare","egg","🚨 ظهرت بيضة سرية!"],["rare","luck","🥚 حدث البيضة الذهبية!"],["rare","egg","👑 وصلت البيضة الإلهية!"],["rare","luck","💎 اكتُشفت بيضة أسطورية!"],["rare","luck","🍀 بدأ حدث الحظ!"],["rare","luck","⚡ حظ خارق!"],
+ ["weather","rain","🌧️ عاصفة مطرية قادمة!"],["weather","snow","❄️ بدأ حدث الثلج!"],["weather","storm","🌪️ عاصفة ضخمة قادمة!"],["weather","blood","🌕 طلع القمر الدموي!"],["weather","fog","🌫️ ضباب غامض!"],["weather","summer","☀️ بدأ حدث الصيف!"],
+ ["money","x2","💰 المال مضاعف!"],["money","x3","💸 الدخل ثلاثة أضعاف!"],["money","x5","🤑 حدث الثراء!"],["money","gift","🎁 مكافآت للجميع!"],
+ ["steal","open","🚨 حدث السرقة الكبير!"],["steal","open","🔓 كل القواعد مفتوحة!"],["steal","shield","🛡️ حماية القواعد!"],["steal","bonus","🥷 مكافأة السرقة!"],
+ ["special","party","🎉 حفلة للجميع!"],["special","gift","🎁 مكافأة غامضة!"],["special","bonus","🏆 بدأ التحدي الخاص!"]
+];
+const weatherNames={clear:"☀️ طقس صافٍ",rain:"🌧️ مطر",snow:"❄️ ثلج",storm:"🌪️ عاصفة",blood:"🌕 قمر دموي",fog:"🌫️ ضباب",summer:"☀️ صيف",party:"🎉 حفلة"};
+const state={running:false,name:"Yaser",coins:100,eggs:[],bots:[],player:{x:0,y:0},baseRadius:0,carrying:null,lock:0,openBases:false,weather:"clear",moneyMult:1,luck:1,stealBonus:1,auto:true,lastEvent:0,toastTimer:null,bannerTimer:null,particles:[],keys:{},joystick:{x:0,y:0},lastTime:0,saveTimer:0,history:[],eventEnd:0,shield:0};
+let W=0,H=0,dpr=1,worldScale=1,camX=0,camY=0,anim=0;
+const map={w:1800,h:1800,cx:900,cy:900};
+const rand=(a,b)=>Math.random()*(b-a)+a,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function resize(){const r=$("stage").getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener("resize",resize);resize();
+function toast(t){$("toast").textContent=t;$("toast").style.opacity=1;clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>$("toast").style.opacity=0,2600)}
+function banner(t,d=6){$("banner").textContent=t;$("banner").classList.add("show");clearTimeout(state.bannerTimer);state.bannerTimer=setTimeout(()=>$("banner").classList.remove("show"),d*1000);state.history.unshift(t);state.history=state.history.slice(0,20)}
+function save(){try{localStorage.setItem("stealEggUltimate",JSON.stringify({name:state.name,coins:state.coins,eggs:state.eggs.map(e=>e.tier),history:state.history}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem("stealEggUltimate")||"null");if(d){state.coins=Number(d.coins)||100;state.eggs=(d.eggs||[]).map(t=>({id:crypto.randomUUID?.()||String(Math.random()),owner:0,tier:t,carrier:null,x:0,y:0}));state.history=d.history||[]}}catch(e){}}
+function rollTier(){let weights=tiers.map((t,i)=>t.weight*(i?state.luck:1)),r=Math.random()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<weights.length;i++){r-=weights[i];if(r<=0)return i}return 0}
+function addEgg(owner,tier){const p=owner===0?state.player:state.bots[owner-1];const n=allEggs().filter(e=>e.owner===owner).length;state.eggs.push({id:Math.random().toString(36).slice(2),owner,tier,carrier:null,x:p.x+(n%3-1)*25,y:p.y+Math.floor(n/3)*22})}
+function allEggs(){return state.eggs}
+function setupBots(){state.bots=[];for(let i=1;i<8;i++){let a=Math.PI*2*i/8;state.bots.push({id:i,name:["Nova","Luna","Rex","Milo","Zed","Kira","Ace"][i-1],x:map.cx+Math.cos(a)*560,y:map.cy+Math.sin(a)*560,homeX:map.cx+Math.cos(a)*560,homeY:map.cy+Math.sin(a)*560,coins:100,lock:rand(10,40),target:null,think:rand(1,4),color:`hsl(${i*47},75%,62%)`})}}
+function start(){
+ if(state.running)return;
+ try{
+  state.name=$("playerName").value.trim().slice(0,16)||"Player";
+  load();setupBots();state.player.x=map.cx;state.player.y=map.cy;
+  state.eggs.forEach((e,i)=>{e.x=map.cx+(i%3-1)*25;e.y=map.cy+Math.floor(i/3)*22});
+  if(!state.eggs.some(e=>e.owner===0))addEgg(0,0);
+  state.bots.forEach((b,i)=>{if(!state.eggs.some(e=>e.owner===b.id))addEgg(b.id,i===3?1:0)});
+  resize();state.running=true;$("start").style.display="none";
+  toast("أهلاً "+state.name+"! قاعدتك جاهزة، والبيض بانتظارك.");
+  banner("🥚 STEAL AN EGG ULTIMATE",3);refreshUI();lastFrame=performance.now();requestAnimationFrame(loop);
+ }catch(err){console.error("Game start error:",err);state.running=false;$("start").style.display="flex";toast("حدث خطأ أثناء التشغيل. حدّث الصفحة وحاول مجدداً.");}
+}
+function refreshUI(){let income=state.eggs.filter(e=>e.owner===0&&!e.carrier).reduce((a,e)=>a+tiers[e.tier].income,0)*state.moneyMult;$("coins").textContent="💰 "+Math.floor(state.coins);$("income").textContent="📈 "+income+"/s";$("myeggs").textContent="🥚 "+state.eggs.filter(e=>e.owner===0).length+"/10";$("weatherTag").textContent=weatherNames[state.weather]||"☀️";$("leader").innerHTML="<b>🏆 المتصدرون</b><br>"+[{name:state.name,coins:state.coins},...state.bots.map(b=>({name:b.name,coins:b.coins}))].sort((a,b)=>b.coins-a.coins).slice(0,4).map((p,i)=>`${i+1}. ${p.name}: ${Math.floor(p.coins)} 💰`).join("<br>")}
+function buy(){let n=state.eggs.filter(e=>e.owner===0).length;if(n>=10){toast("قاعدتك ممتلئة! الحد 10 بيضات.");return}if(state.coins<50){toast("لا تملك 50 عملة.");return}state.coins-=50;let t=rollTier();addEgg(0,t);toast("اشتريت بيضة "+tiers[t].ar+"!");refreshUI();save()}
+function nearestEgg(){let best=null,bd=95;for(const e of state.eggs){if(e.carrier!==null)continue;let p=e.owner===0?state.player:state.bots[e.owner-1];let d=Math.hypot(state.player.x-e.x,state.player.y-e.y);if(d<bd){bd=d;best=e}}return best}
+function interact(){if(state.carrying){let home=state.player, d=Math.hypot(home.x-map.cx,home.y-map.cy);if(d<95){let e=state.carrying;e.owner=0;e.carrier=null;e.x=map.cx+rand(-45,45);e.y=map.cy+rand(-30,30);state.coins+=25*state.stealBonus;state.carrying=null;toast("نجحت! +"+25*state.stealBonus+" عملة والبيضة أصبحت لك.");refreshUI();save()}else toast("ارجع إلى قاعدتك لتسجيل البيضة!");return}
+let e=nearestEgg();if(!e){toast("اقترب أكثر من بيضة.");return}if(e.owner===0){toast("هذه بيضتك بالفعل.");return}let bot=state.bots[e.owner-1];if(!state.openBases&&bot.lock>0){toast("قاعدة "+bot.name+" محمية!");return}e.carrier=0;state.carrying=e;toast("🚨 سرقت بيضة! اهرب إلى قاعدتك.");}
+function lockBase(){if(state.lock>0){toast("قاعدتك مقفلة بالفعل.");return}if(state.openBases){toast("القواعد مفتوحة بسبب الحدث.");return}state.lock=20;toast("🔒 تم قفل قاعدتك لمدة 20 ثانية.");}
+function botThink(dt){for(const b of state.bots){b.think-=dt;b.lock=Math.max(0,b.lock-dt);if(b.think>0)continue;b.think=rand(1.5,3.5);
+let owned=state.eggs.filter(e=>e.owner===b.id).length;if(owned<5&&b.coins>=50){b.coins-=50;addEgg(b.id,rollTier())}
+if(state.carrying&&Math.hypot(state.player.x-b.x,state.player.y-b.y)<250){b.target={x:b.homeX,y:b.homeY};}
+else if(Math.random()<.4){let target=state.eggs.find(e=>e.owner!==b.id&&e.owner!==0&&e.carrier===null);if(target)b.target={x:target.x,y:target.y,egg:target}}
+if(!b.target||Math.hypot(b.x-b.target.x,b.y-b.target.y)<20)b.target={x:b.homeX+rand(-40,40),y:b.homeY+rand(-40,40)};
+let dx=b.target.x-b.x,dy=b.target.y-b.y,l=Math.hypot(dx,dy)||1;b.x+=dx/l*rand(20,55);b.y+=dy/l*rand(20,55);
+if(b.target.egg&&Math.hypot(b.x-b.target.x,b.y-b.target.y)<35&&!state.openBases&&b.target.egg.owner!==0){let e=b.target.egg;if(e.owner!==b.id){e.owner=b.id;e.x=b.x+rand(-25,25);e.y=b.y+rand(-25,25)}b.target=null}
+}}
+function triggerEvent(i){const e=eventList[i];applyEffect(e[1]);banner(e[2],6);if(e[1]==="gift"){state.coins+=200;state.bots.forEach(b=>b.coins+=200)}if(e[1]==="egg"){let owner=Math.floor(rand(0,8));addEgg(owner,3)}if(e[1]==="bonus")state.stealBonus=3;if(e[1]==="luck")state.luck=5;state.eventEnd=performance.now()+30000;refreshUI()}
+function applyEffect(effect){if(["rain","snow","storm","blood","fog","summer","party"].includes(effect)){state.weather=effect;$("weatherTag").textContent=weatherNames[effect]||"🌦️"}if(effect==="open")state.openBases=true;if(effect==="shield"){state.shield=70;state.bots.forEach(b=>b.lock=70);state.lock=70}if(effect==="x2")state.moneyMult=2;if(effect==="x3")state.moneyMult=3;if(effect==="x5")state.moneyMult=5;if(effect==="party")state.moneyMult=2;if(effect==="luck")state.luck=5}
+function clearEffects(){state.weather="clear";state.moneyMult=1;state.luck=1;state.stealBonus=1;state.openBases=false;state.shield=0;state.bots.forEach(b=>b.lock=0);$("weatherTag").textContent=weatherNames.clear;refreshUI()}
+function autoEvent(){if(!state.auto)return;let weights=eventList.map(e=>e[0]==="special"?2:e[0]==="weather"?8:5);let r=Math.random()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<weights.length;i++){r-=weights[i];if(r<=0){triggerEvent(i);break}}}
+function openPanel(id){$(id).classList.add("open");if(id==="shop")renderShop();if(id==="inventory")renderInventory()}
+function closePanels(){$$(".panel").forEach(p=>p.classList.remove("open"))}function $$(s){return [...document.querySelectorAll(s)]}
+function renderShop(){$("shopItems").innerHTML=tiers.map((t,i)=>`<div class="tile"><div style="font-size:28px">${t.emoji}</div><b style="color:${t.color}">${t.ar} · ${t.name}</b><small>الدخل: ${t.income} عملة/ثانية</small><small>السعر: 50 عملة</small><button data-buy="${i}" class="gold">شراء بيضة</button></div>`).join("");$$("[data-buy]").forEach(b=>b.onclick=()=>buy())}
+function renderInventory(){$("inventoryItems").innerHTML=state.eggs.filter(e=>e.owner===0).map(e=>`<div class="tile"><b style="color:${tiers[e.tier].color}">${tiers[e.tier].emoji} ${tiers[e.tier].ar}</b><small>${tiers[e.tier].name}</small><small>الدخل: ${tiers[e.tier].income}/ث</small></div>`).join("")||"<p>لا تملك أي بيض بعد.</p>"}
+function initAdmin(){eventList.forEach((e,i)=>{let o=document.createElement("option");o.value=i;o.textContent=e[2];$("eventSelect").append(o)});Object.entries(weatherNames).forEach(([k,v])=>{if(k==="clear")return;let b=document.createElement("button");b.textContent=v;b.onclick=()=>{state.weather=k;$("weatherTag").textContent=v;banner(v+" بدأ!",6)};$("weatherButtons").append(b)})}
+function drawEgg(x,y,tier,scale=1){const t=tiers[tier];const file=["egg_common.png","egg_rare.png","egg_legendary.png","egg_divine.png"][tier];if(art[file]){ctx.drawImage(art[file],x-17*scale,y-20*scale,34*scale,40*scale);return}ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.shadowColor=t.color;ctx.shadowBlur=12;ctx.fillStyle=t.color;ctx.beginPath();ctx.ellipse(0,0,12,16,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle="#ffffffaa";ctx.beginPath();ctx.ellipse(-4,-6,3,5,-.4,0,Math.PI*2);ctx.fill();ctx.restore()}
+function worldToScreen(x,y){return {x:W/2+(x-camX),y:H/2+(y-camY)}}
+function drawBase(x,y,color,label,own=false){let p=worldToScreen(x,y);ctx.save();ctx.translate(p.x,p.y);if(art["base.png"])ctx.drawImage(art["base.png"],-54,-38,108,76);ctx.fillStyle=color+"22";ctx.strokeStyle=color;ctx.lineWidth=own?4:2;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-58,-43,116,86,16);else{ctx.moveTo(-42,-43);ctx.lineTo(42,-43);ctx.quadraticCurveTo(58,-43,58,-27);ctx.lineTo(58,27);ctx.quadraticCurveTo(58,43,42,43);ctx.lineTo(-42,43);ctx.quadraticCurveTo(-58,43,-58,27);ctx.lineTo(-58,-27);ctx.quadraticCurveTo(-58,-43,-42,-43)}ctx.fill();ctx.stroke();ctx.fillStyle=color;ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText(label,0,-52);ctx.font="24px system-ui";ctx.fillText("🏠",0,8);ctx.restore()}
+function drawPlayer(x,y,color,name,isMe=false){let p=worldToScreen(x,y);const avatar=isMe?art["player.png"]:art["bot.png"];if(avatar){ctx.drawImage(avatar,p.x-18,p.y-18,36,36);ctx.fillStyle="#fff";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.fillText(name,p.x,p.y-24);return}ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#0007";ctx.beginPath();ctx.ellipse(0,14,17,7,0,0,7);ctx.fill();ctx.fillStyle=color;ctx.beginPath();ctx.arc(0,0,14,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(-4,-4,3,0,7);ctx.arc(5,-4,3,0,7);ctx.fill();ctx.fillStyle="#172438";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.fillText(name,0,-23);if(isMe){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,18,0,7);ctx.stroke()}ctx.restore()}
+function drawWorld(){ctx.clearRect(0,0,W,H);let bg=state.weather==="blood"?"#39202c":state.weather==="fog"?"#7a8790":state.weather==="summer"?"#b28b52":state.weather==="snow"?"#d3e0e6":state.weather==="rain"||state.weather==="storm"?"#243447":state.weather==="party"?"#392650":"#244b3d";ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);if(art["background.png"])ctx.drawImage(art["background.png"],0,0,W,H);
+let step=80;ctx.strokeStyle="#ffffff0c";ctx.lineWidth=1;for(let x=(W/2-camX)%step;x<W;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=(H/2-camY)%step;y<H;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ctx.fillStyle="#ffffff0b";ctx.beginPath();ctx.arc(W/2+(map.cx-camX),H/2+(map.cy-camY),580,0,7);ctx.fill();
+drawBase(map.cx,map.cy,"#ffd166",state.name,true);
+state.bots.forEach((b,i)=>drawBase(b.homeX,b.homeY,b.color,b.name));
+for(const e of state.eggs){if(e.carrier!==null)continue;let p=worldToScreen(e.x,e.y);if(p.x<-30||p.x>W+30||p.y<-30||p.y>H+30)continue;drawEgg(p.x,p.y,e.tier,.8)}
+state.bots.forEach(b=>drawPlayer(b.x,b.y,b.color,b.name));
+drawPlayer(state.player.x,state.player.y,"#5bd4e8",state.name,true);
+if(state.carrying){let p=worldToScreen(state.player.x,state.player.y-30);drawEgg(p.x,p.y,state.carrying.tier,.65)}
+if(state.weather==="rain"||state.weather==="storm"||state.weather==="snow"){ctx.strokeStyle=state.weather==="snow"?"#ffffffaa":"#b7d9ff88";ctx.lineWidth=1.4;for(let i=0;i<100;i++){let x=(i*97+anim*90)%W,y=(i*53+anim*(state.weather==="snow"?20:300))%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(state.weather==="snow"?2:-5),y+(state.weather==="snow"?5:13));ctx.stroke()}}
+if(state.weather==="fog"){ctx.fillStyle="#d7e0e555";ctx.fillRect(0,0,W,H)}
+if(state.weather==="blood"){ctx.fillStyle="#ff243322";ctx.fillRect(0,0,W,H)}
+}
+let lastFrame=0;
+function loop(now){if(!state.running)return;let dt=Math.min((now-lastFrame)/1000,.05);lastFrame=now;anim+=dt;
+let dx=(state.keys.ArrowRight||state.keys.KeyD?1:0)-(state.keys.ArrowLeft||state.keys.KeyA?1:0)+state.joystick.x;
+let dy=(state.keys.ArrowDown||state.keys.KeyS?1:0)-(state.keys.ArrowUp||state.keys.KeyW?1:0)+state.joystick.y;let l=Math.hypot(dx,dy)||1;state.player.x=clamp(state.player.x+dx/l*220*dt,50,map.w-50);state.player.y=clamp(state.player.y+dy/l*220*dt,50,map.h-50);
+state.lock=Math.max(0,state.lock-dt);botThink(dt);
+for(const e of state.eggs){if(e.owner===0&&e.carrier===null)state.coins+=tiers[e.tier].income*state.moneyMult*dt;else if(e.owner>0&&e.carrier===null)state.bots[e.owner-1].coins+=tiers[e.tier].income*state.moneyMult*dt}
+if(state.carrying){state.carrying.x=state.player.x;state.carrying.y=state.player.y-30}
+if(state.eventEnd&&now>state.eventEnd){state.eventEnd=0;clearEffects()}
+state.saveTimer+=dt;if(state.saveTimer>5){state.saveTimer=0;save();refreshUI()}
+if(state.auto&&now-state.lastEvent>90000){state.lastEvent=now;autoEvent()}
+camX=state.player.x;camY=state.player.y;drawWorld();requestAnimationFrame(loop)}
+// Keyboard
+addEventListener("keydown",e=>{if(e.target&&["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;state.keys[e.code]=true;if(e.code==="KeyE")interact();if(e.code==="KeyB")openPanel("shop");if(e.code==="KeyI")openPanel("inventory");if(e.code==="KeyP")openPanel("admin")});
+addEventListener("keyup",e=>state.keys[e.code]=false);
+$("play").addEventListener("click",start);
+$("buyEgg").onclick=buy;$("steal").onclick=interact;$("interact").onclick=interact;$("lockBase").onclick=lockBase;
+$("openShop").onclick=()=>openPanel("shop");$("openInventory").onclick=()=>openPanel("inventory");$("openAdmin").onclick=()=>openPanel("admin");$("openHelp").onclick=()=>openPanel("help");
+$$("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("open"));
+$("autoToggle").onclick=()=>{state.auto=!state.auto;$("autoToggle").textContent="الأحداث التلقائية: "+(state.auto?"تشغيل":"إيقاف")};
+$("runEvent").onclick=()=>triggerEvent(Number($("eventSelect").value));
+$("stopEvent").onclick=()=>{clearEffects();$("banner").classList.remove("show");toast("تم إيقاف الحدث وإعادة الإعدادات.")};
+$("sendAnnouncement").onclick=()=>{let t=$("customMessage").value.trim();if(t)banner("📢 "+t,Number($("announceDuration").value));$("customMessage").value=""};
+$("giftAll").onclick=()=>{state.coins+=200;state.bots.forEach(b=>b.coins+=200);toast("تم توزيع 200 عملة للجميع.");refreshUI()};
+$("doubleMoney").onclick=()=>{state.moneyMult=2;toast("تم تفعيل مضاعفة الدخل لمدة الحدث.")};
+$("luckBoost").onclick=()=>{state.luck=5;toast("الحظ الخارق مفعّل.")};
+$("openBases").onclick=()=>{state.openBases=true;toast("كل القواعد مفتوحة!")};
+$("shieldBases").onclick=()=>{state.shield=70;state.lock=70;state.bots.forEach(b=>b.lock=70);toast("تمت حماية القواعد.")};
+$("resetWeather").onclick=()=>{clearEffects();toast("عاد الطقس إلى طبيعته.")};
+initAdmin();
+// Touch joystick
+const joy=$("joystick"),stick=$("stick");let joyActive=false,joyRect=null;
+function joyMove(e){if(!joyActive)return;let r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=37;if(len>max){dx=dx/len*max;dy=dy/len*max}stick.style.transform=`translate(${dx}px,${dy}px)`;state.joystick.x=dx/max;state.joystick.y=dy/max}
+joy.addEventListener("pointerdown",e=>{joyActive=true;joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener("pointermove",joyMove);joy.addEventListener("pointerup",()=>{joyActive=false;stick.style.transform="";state.joystick.x=state.joystick.y=0});joy.addEventListener("pointercancel",()=>{joyActive=false;state.joystick.x=state.joystick.y=0});
+if("ontouchstart"in window&&innerWidth<800){joy.style.display="block";$("interact").style.display="block"}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});addEventListener("beforeunload",save);
+})();
+</script>
+</body></html>
